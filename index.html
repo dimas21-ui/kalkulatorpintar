@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kalkulator cerdas dengan Smart Assistant AI berbahasa Indonesia." />
+  <title>Smart Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║         HALAMAN KALKULATOR           ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <div class="page" id="calcPage">
+
+    <!-- ── Display / Layar ── -->
+    <div class="display-area">
+      <div class="display-expr" id="displayExpr"></div>
+      <div class="display-result" id="displayResult">0</div>
+    </div>
+
+    <!-- ── Keypad ── -->
+    <div class="keypad">
+
+      <!-- Baris 1: C  %  ⌫  ÷ -->
+      <button class="btn btn-clear"    id="btnC"   onclick="calcClear()">C</button>
+      <button class="btn btn-op"       id="btnPct" onclick="calcPercent()">%</button>
+      <button class="btn btn-op"       id="btnBs"  onclick="calcBackspace()">⌫</button>
+      <button class="btn btn-op"       id="btnDiv" onclick="calcOp('÷')">÷</button>
+
+      <!-- Baris 2: 7  8  9  × -->
+      <button class="btn btn-num" onclick="calcNum('7')">7</button>
+      <button class="btn btn-num" onclick="calcNum('8')">8</button>
+      <button class="btn btn-num" onclick="calcNum('9')">9</button>
+      <button class="btn btn-op"  onclick="calcOp('×')">×</button>
+
+      <!-- Baris 3: 4  5  6  − -->
+      <button class="btn btn-num" onclick="calcNum('4')">4</button>
+      <button class="btn btn-num" onclick="calcNum('5')">5</button>
+      <button class="btn btn-num" onclick="calcNum('6')">6</button>
+      <button class="btn btn-op"  onclick="calcOp('−')">−</button>
+
+      <!-- Baris 4: 1  2  3  + -->
+      <button class="btn btn-num" onclick="calcNum('1')">1</button>
+      <button class="btn btn-num" onclick="calcNum('2')">2</button>
+      <button class="btn btn-num" onclick="calcNum('3')">3</button>
+      <button class="btn btn-op"  onclick="calcOp('+')">+</button>
+
+      <!-- Baris 5: ±  0  ,  = -->
+      <button class="btn btn-num" onclick="calcToggle()">±</button>
+      <button class="btn btn-num" onclick="calcNum('0')">0</button>
+      <button class="btn btn-num" onclick="calcDot()">,</button>
+      <button class="btn btn-eq"  id="btnEq" onclick="calcEquals()">=</button>
+
+    </div>
+
+    <!-- ── Tombol Smart Assistant ── -->
+    <button class="smart-btn" id="smartBtn" onclick="openChat()">
+      <span class="smart-btn-icon">✦</span>
+      Smart Assistant
+    </button>
+
+  </div>
+  <!-- ── Akhir Halaman Kalkulator ── -->
+
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║         HALAMAN CHAT / AI            ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <div class="page page-chat" id="chatPage">
+
+    <!-- ── Header Chat ── -->
+    <div class="chat-header">
+      <button class="back-btn" onclick="closeChat()" aria-label="Kembali ke kalkulator">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="chat-header-info">
+        <p class="chat-header-title">Smart Assistant</p>
+        <p class="chat-header-sub">Powered by AI · NLP</p>
+      </div>
+      <div class="status-ring">
+        <div class="status-dot"></div>
+      </div>
+    </div>
+
+    <!-- ── Area Pesan ── -->
+    <div class="chat-messages" id="chatMessages">
+      <!-- Pesan sambutan -->
+      <div class="msg ai-msg">
+        <div class="msg-avatar ai-ava">✦</div>
+        <div class="msg-bubble ai-bubble">
+          Halo! 👋 Saya <strong>Smart Assistant</strong>.<br>
+          Anda bisa bertanya apa saja, misalnya:<br>
+          <span class="hint">"berapa 15% dari 300?"</span><br>
+          <span class="hint">"luas lingkaran jari-jari 7"</span><br>
+          <span class="hint">"7 kali 8 berapa?"</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Loading 3 titik ── -->
+    <div class="loading-row" id="loadingRow" hidden>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+    </div>
+
+    <!-- ── Input Area ── -->
+    <div class="chat-input-bar">
+      <input
+        id="chatInput"
+        class="chat-input"
+        type="text"
+        placeholder="Ketik pertanyaan Anda..."
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter') sendChat()"
+      />
+      <button class="send-btn" onclick="sendChat()" aria-label="Kirim">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2" fill="currentColor" stroke="none"></polygon>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+  <!-- ── Akhir Halaman Chat ── -->
+
+  <script src="script.js"></script>
+</body>
+</html>
